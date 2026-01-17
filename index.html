@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duran Company - Portafolio 3D</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Canvas 3D -->
+    <canvas id="canvas3d"></canvas>
+    
+    <!-- Contenido Principal -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">◆</span>
+                <h1>DURAN COMPANY</h1>
+            </div>
+            <nav class="nav">
+                <a href="#inicio">Inicio</a>
+                <a href="#proyectos">Proyectos</a>
+                <a href="#contacto">Contacto</a>
+                <a href="#admin-btn" id="admin-btn" class="nav-admin">Admin</a>
+            </nav>
+        </header>
+
+        <!-- Sección Hero -->
+        <section id="inicio" class="hero">
+            <div class="hero-content">
+                <h2 class="hero-title">Innovación Digital</h2>
+                <p class="hero-subtitle">Proyectos 3D y soluciones creativas</p>
+                <button class="btn-primary" onclick="scrollToProjects()">Explorar Proyectos</button>
+            </div>
+        </section>
+
+        <!-- Sección Proyectos -->
+        <section id="proyectos" class="projects">
+            <h2 class="section-title">Nuestros Proyectos</h2>
+            <div class="projects-grid" id="projectsContainer">
+                <!-- Los proyectos se cargarán dinámicamente -->
+            </div>
+        </section>
+
+        <!-- Estadísticas -->
+        <section class="stats">
+            <div class="stat-item">
+                <div class="stat-number">6</div>
+                <div class="stat-label">Proyectos</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">3</div>
+                <div class="stat-label">Completados</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">3</div>
+                <div class="stat-label">En Desarrollo</div>
+            </div>
+        </section>
+
+        <!-- Panel de Administrador -->
+        <section id="admin-panel" class="admin-panel" style="display: none;">
+            <div class="admin-container">
+                <div class="admin-header">
+                    <h2>Panel de Administrador</h2>
+                    <button class="btn-close" onclick="closeAdminPanel()">✕</button>
+                </div>
+
+                <div class="admin-content">
+                    <!-- Crear/Editar Proyecto -->
+                    <div class="admin-section">
+                        <h3 id="formTitle">Crear Nuevo Proyecto</h3>
+                        <form id="projectForm" class="admin-form">
+                            <div class="form-group">
+                                <label>Título del Proyecto</label>
+                                <input type="text" id="projectTitle" required placeholder="Nombre del proyecto">
+                            </div>
+                            <div class="form-group">
+                                <label>Descripción</label>
+                                <textarea id="projectDescription" required placeholder="Descripción del proyecto"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Icono/Emoji</label>
+                                <input type="text" id="projectIcon" value="🎨" placeholder="Emoji del proyecto">
+                            </div>
+                            <div class="form-group">
+                                <label>Estado</label>
+                                <select id="projectStatus" required>
+                                    <option value="completado">✓ Completado</option>
+                                    <option value="en-proceso">⚙ En Proceso</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>URLs de Imágenes (separadas por comas)</label>
+                                <textarea id="projectImages" placeholder="https://ejemplo.com/img1.jpg, https://ejemplo.com/img2.jpg"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Tecnologías (separadas por comas)</label>
+                                <textarea id="projectTechs" required placeholder="React, Three.js, WebGL"></textarea>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn-primary" id="submitBtn">Crear Proyecto</button>
+                                <button type="button" class="btn-secondary" id="cancelEditBtn" style="display: none;" onclick="cancelEditProject()">Cancelar Edición</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Lista de Proyectos -->
+                    <div class="admin-section">
+                        <h3>Proyectos Publicados</h3>
+                        <div id="adminProjectsList" class="admin-projects-list"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modal de Login del Admin -->
+        <div id="loginModal" class="login-modal">
+            <div class="login-container">
+                <div class="login-card">
+                    <h2>Panel de Administrador</h2>
+                    <p class="login-subtitle">Ingresa tus credenciales</p>
+                    
+                    <form id="loginForm" class="login-form">
+                        <div class="form-group">
+                            <label for="loginEmail">📧 Correo Electrónico</label>
+                            <input 
+                                type="email" 
+                                id="loginEmail" 
+                                required 
+                                placeholder="admin@durancompany.com"
+                            >
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="loginPassword">🔑 Contraseña</label>
+                            <input 
+                                type="password" 
+                                id="loginPassword" 
+                                required 
+                                placeholder="Ingresa tu contraseña"
+                            >
+                        </div>
+
+                        <div id="loginError" class="login-error"></div>
+                        
+                        <button type="submit" class="btn-primary">Ingresar</button>
+                    </form>
+
+                    <button class="login-close" onclick="closeLoginModal()">✕</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal de Detalle del Proyecto -->
+        <div id="projectModal" class="project-modal">
+            <div class="modal-content">
+                <button class="modal-close" onclick="closeProjectModal()">✕</button>
+                <div class="modal-body">
+                    <div class="modal-header-info">
+                        <div class="modal-icon" id="modalIcon">🎨</div>
+                        <div class="modal-title-section">
+                            <h2 id="modalTitle">Título del Proyecto</h2>
+                            <span class="modal-status" id="modalStatus">✓ Completado</span>
+                        </div>
+                    </div>
+
+                    <div class="modal-gallery">
+                        <div class="gallery-main">
+                            <img id="mainImage" src="https://via.placeholder.com/600x400?text=Proyecto" alt="Imagen principal">
+                        </div>
+                        <div class="gallery-thumbnails" id="galleryThumbnails">
+                            <!-- Se cargarán dinámicamente -->
+                        </div>
+                    </div>
+
+                    <div class="modal-info">
+                        <h3>Descripción</h3>
+                        <p id="modalDescription">Descripción del proyecto</p>
+
+                        <h3>Tecnologías Utilizadas</h3>
+                        <div class="modal-techs" id="modalTechs">
+                            <!-- Se cargarán dinámicamente -->
+                        </div>
+
+                        <div class="modal-actions">
+                            <button class="btn-primary" onclick="closeProjectModal()">Cerrar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer id="contacto" class="footer">
+            <div class="footer-content">
+                <h3>Contacto</h3>
+                <p>📧 info@durancompany.com</p>
+                <p>📱 +1 (555) 123-4567</p>
+                <p class="footer-note">© 2026 Duran Company. Todos los derechos reservados.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

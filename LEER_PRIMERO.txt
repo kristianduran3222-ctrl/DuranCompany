@@ -1,0 +1,108 @@
+🚨 IMPORTANTE - LEER PRIMERO 🚨
+
+================================================================================
+POR QUÉ LA PÁGINA SIGUE IGUAL:
+================================================================================
+
+✗ NO abras index.html directamente en el navegador (file://)
+✗ NO funciona sin ejecutar el servidor Node.js
+
+✅ PASOS CORRECTOS:
+
+1️⃣  ABRIR LA TERMINAL (PowerShell o CMD)
+
+2️⃣  NAVEGAR A LA CARPETA DEL PROYECTO
+   cd Desktop\DuranCompany
+
+3️⃣  INSTALAR DEPENDENCIAS (solo la primera vez)
+   npm install
+
+4️⃣  INICIAR EL SERVIDOR
+   npm start
+
+   Deberías ver algo como:
+   ✅ Servidor corriendo en http://localhost:3000
+   📧 Email admin: admin@durancompany.com
+   🔑 Nota: Cambia la contraseña en .env en producción
+
+5️⃣  ABRIR EN EL NAVEGADOR
+   http://localhost:3000
+
+6️⃣  HACER CLIC EN "Admin" PARA PROBAR LA AUTENTICACIÓN
+   Email: admin@durancompany.com
+   Contraseña: Admin123!Duran
+
+================================================================================
+ARCHIVOS QUE SE CREARON:
+================================================================================
+
+✅ server/server.js         → Servidor backend (Node.js + Express)
+✅ package.json             → Dependencias a instalar
+✅ .env                     → Configuración de credenciales
+✅ index.html               → Frontend actualizado
+✅ script.js                → JavaScript conectado a APIs
+✅ styles.css               → Estilos actualizados
+✅ data/                    → Carpeta para almacenar proyectos
+
+================================================================================
+FLUJO COMPLETO:
+================================================================================
+
+Tu navegador → http://localhost:3000
+   ↓
+Carga index.html
+   ↓
+script.js se ejecuta
+   ↓
+Intenta conectarse al servidor en http://localhost:3000/api
+   ↓
+SI el servidor está corriendo:
+   ✅ Carga proyectos desde la API
+   ✅ El botón "Admin" funciona
+   ✅ Login con JWT activado
+   ✅ CRUD de proyectos funciona
+
+SI el servidor NO está corriendo:
+   ❌ No hay proyectos
+   ❌ "Admin" no funciona
+   ❌ Página igual
+
+================================================================================
+INSTRUCCIONES PASO A PASO (Windows):
+================================================================================
+
+1. Abre PowerShell o CMD
+2. Copia y pega esto:
+   
+   cd "Desktop\DuranCompany"
+   npm install
+   npm start
+
+3. Espera a ver:
+   ✅ Servidor corriendo en http://localhost:3000
+
+4. Abre tu navegador en:
+   http://localhost:3000
+
+5. ¡Listo! Ya deberías ver los cambios
+
+================================================================================
+SI TIENES ERROR "npm: no se reconoce":
+================================================================================
+
+Instala Node.js desde: https://nodejs.org/
+(Descarga la versión LTS)
+
+Reinicia la terminal después de instalar.
+
+================================================================================
+CUALQUIER PREGUNTA:
+================================================================================
+
+- ¿Veo un error en la consola?
+- ¿Dice "Cannot find module"?
+- ¿El servidor no inicia?
+
+Avísame exactamente qué dice el error.
+
+================================================================================

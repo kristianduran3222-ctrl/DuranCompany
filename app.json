@@ -1,0 +1,20 @@
+{
+  "name": "duran-company-portfolio",
+  "description": "Portafolio 3D interactivo con panel de administración",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/durancompany/portfolio.git"
+  },
+  "keywords": [
+    "portfolio",
+    "3d",
+    "admin",
+    "three.js",
+    "express",
+    "jwt"
+  ],
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  }
+}
