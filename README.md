@@ -1,4 +1,4 @@
-# 🎨 Duran Company - Portafolio 3D Interactivo con Panel Admin
+# 🎨 Duran Company - Portafolio Interactivo con Panel Admin
 
 Portafolio profesional 3D interactivo con un panel de administración seguro para gestionar proyectos. Incluye autenticación JWT, CRUD de proyectos y galería de imágenes.
 
@@ -213,3 +213,4 @@ Portafolio 3D Interactivo Profesional
 [🌐 Sitio Web](#) | [📧 Contacto](#) | [📱 Instagram](#)
 
 </div>
+
